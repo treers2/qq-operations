@@ -1,0 +1,5 @@
+# artifacts from self-checks / verification screenshots
+scripts/_*.png
+*.png
+!docs/**/*.png
+*.log
