@@ -25,7 +25,7 @@ scripts/
   qq_search_debug.ps1   面板搜索调试（做 Open-Chat 失败时用）
   qq_diag.ps1           枚举 QQ 全部可见窗口（诊断聊天窗是否还在）
   qq_diag2.ps1          Open-Chat 体检（头部校验 + 文件按钮）
-  qq_send_file_paste.ps1  剪贴板粘贴发文件：-file 路径 -group 群/联系人
+  qq_send_file_paste.ps1  剪贴板粘贴发文件（只注入卡片，不点主发送钮）：-file 路径 -group 群/联系人；点浮层「发送(1)」用 qq_click_send1.ps1
   qq_click_send1.ps1    点文件确认浮层「发送(1)」（宽>100px，勿点主发送钮）
   qq_open_contact.ps1   点面板搜索结果直接打开会话（debug 用）
 ```
@@ -78,6 +78,7 @@ powershell -ExecutionPolicy Bypass -File scripts\qq_send_file_paste.ps1 -file 'C
 9. **长中文消息**：命令行传参有编码风险，把内容写入 UTF-8 的 `msg.txt`，脚本内 `ReadAllText` 读取（或直接写成带 BOM 的包装脚本）。
 10. **窗口重叠误触**：点聊天区前确认头部仍为目标联系人；被主面板盖住时会误切会话。
 11. **QQ 只对【前台】窗口构建完整 UIA 树**（Electron/Chromium 行为，实测非前台时树约 9 节点、找不到搜索框）：`Get-SelfContact` / `qq_check.ps1` / `Open-Chat` 均已内置 `Revive-QQPanel`（ShowWindow(9) + SetForegroundWindow + 800ms 树重建等待 + 重试一次），后台/最小化首次运行也能通过；自研脚本若绕过它，请先置前再读树。
+12. **发文件时主「发送」按钮通常禁用/无效**（仅文本/AI 消息启用，实测 `state=disabled`）：文件卡片只点确认浮层「发送(1)」（宽>100px）。`qq_send_file_paste.ps1` v1.1.1 起**只注入卡片**（输出按钮状态但不点击），点「发送(1)」统一交给 `qq_click_send1.ps1`。
 
 ## 五、换机器 / QQ 升级后的校准（固定流程）
 

@@ -42,15 +42,15 @@ Start-Sleep -Milliseconds 400
 [System.Windows.Forms.SendKeys]::SendWait('^v')
 Start-Sleep -Seconds 3
 
-# 5) 读编辑器内容确认文件卡片出现（文件卡片可能不进编辑器文本树，改为直接找发送按钮并检查其启用态）
+# 5) 文件卡片不能走主「发送」按钮（发文件时该钮通常禁用/无效，仅文本/AI 消息启用）——
+#    本脚本只负责注入卡片，点击确认浮层「发送(1)」由 qq_click_send1.ps1 负责（手册 §10.3）。这里只读不点。
 $send = Find-ByName $root $QQSendButtonName
 if ($send) {
   $sc = Center $send.Current.BoundingRectangle
-  Write-Output ("SEND BUTTON at ({0},{1})" -f [int]$sc[0], [int]$sc[1])
-  Click-Point $sc[0] $sc[1]
-  Write-Output 'PASTE-SEND CLICKED'
-} else { Write-Output 'ERROR: send button not found'; exit 1 }
-Start-Sleep -Seconds 5
+  $st = if ($send.Current.IsEnabled) { 'enabled' } else { 'disabled' }
+  Write-Output ("SEND BUTTON at ({0},{1}) state={2} (文件卡片不走此钮，未点击)" -f [int]$sc[0], [int]$sc[1], $st)
+} else { Write-Output 'INFO: main send button not found' }
+Start-Sleep -Seconds 3
 
 # 6) 验证
 Shot (Join-Path $PSScriptRoot '_qq_paste_verify.png')
