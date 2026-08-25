@@ -6,6 +6,7 @@
 
 function Get-SelfContact {
   $panel = Find-QQPanel
+  if (-not $panel) { $panel = Revive-QQPanel }   # QQ 非前台时 UIA 树不完整：唤起后重试（首跑自检场景）
   if (-not $panel) { return $null }
   $root = UIA-Root ([IntPtr]$panel.hwnd)
   $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,

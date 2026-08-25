@@ -37,6 +37,10 @@ Check '配置中心 qq_config.ps1 已加载' ($null -ne $QQEditorClass -and $QQE
 Check ("QQ 进程在运行 (进程名=$QQProcessName)") ((Get-Process -Name $QQProcessName -ErrorAction SilentlyContinue).Count -gt 0)
 
 $panel = Find-QQPanel
+if (-not $panel) {
+  Write-Output '  ... 面板非前台/UIA 树不完整，Revive-QQPanel 唤起重试 ...'
+  $panel = Revive-QQPanel
+}
 Check '找到 QQ 主面板（含搜索框的窗口）' ($null -ne $panel) ('hwnd=' + $(if ($panel) { $panel.hwnd } else { '-' }))
 
 $chat = Find-Chat $Contact

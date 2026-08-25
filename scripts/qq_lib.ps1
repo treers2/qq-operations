@@ -153,6 +153,22 @@ function Find-QQPanel {
   return $null
 }
 
+# QQ NT (Electron) 只为【前台】窗口构建完整 UIA 无障碍树：面板在后台时树只剩约 9 个节点、
+# 没有搜索框 Edit，Find-QQPanel 会误判为「面板不存在」。本函数把 QQ 窗口唤起置前、
+# 等 Chromium 重建无障碍树，然后重试一次（qq_check / Open-Chat / 自动识别账号共用）。
+function Revive-QQPanel {
+  $allQQ = Find-Windows $QQPanelTitlePattern
+  foreach ($w in $allQQ) {
+    if ($w.w -lt $QQMinWindowSize -or $w.h -lt $QQMinWindowSize) { continue }
+    [void][QQLib]::ShowWindow([IntPtr]$w.hwnd, 9)
+    Start-Sleep -Milliseconds 300
+    [void][QQLib]::SetForegroundWindow([IntPtr]$w.hwnd)
+    Start-Sleep -Milliseconds 300
+  }
+  Start-Sleep -Milliseconds 800   # 等 Chromium 重建 UIA 树（实测 9 -> 440 节点）
+  return Find-QQPanel
+}
+
 # Detect QQ UI mode: 'efficiency' (chat embedded in the panel, no separate window) or 'classic'.
 # Detection: the window-controls toggle button has class 'narrow-toggler';
 #   name='切换为经典模式' -> currently EFFICIENCY mode; name='切换为效率模式' -> classic.
@@ -223,15 +239,7 @@ function Open-Chat([string]$contact, [int]$timeoutMs = $QQChatOpenTimeoutMs) {
 
   # 2) find the panel; if not found, revive hidden/minimized QQ windows then retry
   $panel = Find-QQPanel
-  if (-not $panel) {
-    $allQQ = Find-Windows $QQPanelTitlePattern
-    foreach ($w in $allQQ) {
-      if ($w.w -lt $QQMinWindowSize -or $w.h -lt $QQMinWindowSize) { continue }
-      [void][QQLib]::ShowWindow([IntPtr]$w.hwnd, 9)
-      Start-Sleep -Milliseconds 300
-    }
-    $panel = Find-QQPanel
-  }
+  if (-not $panel) { $panel = Revive-QQPanel }
   if (-not $panel) { return $null }
 
   # 3) restore + bring the panel to front

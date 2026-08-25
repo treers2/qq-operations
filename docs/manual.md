@@ -70,6 +70,7 @@ QQ NT 多进程；关键顶层窗口两种：
 
 | 症状 | 原因 | 处理 |
 |---|---|---|
+| 首跑报 cannot auto-detect logged-in account (QQ panel unavailable) | QQ 面板不在前台：Electron 只对前台窗口构建完整 UIA 树（后台≈9 节点） | 已内置 Revive-QQPanel 自动唤起重试；仍失败则手动点开 QQ 面板重跑；另注意运行期间勿用鼠标抢焦点 |
 | Find-QQPanel 空 | QQ 没开/面板缩起 | Get-Process QQ；ShowWindow(9)；qq_recon.ps1 |
 | Find-Chat 找不到 | 会话未激活（合并窗口） | 走 Open-Chat |
 | 搜索无结果 | 点击失败/粘贴乱码/未渲染 | 重试；qq_search_debug.ps1 dump；中文走剪贴板 |

@@ -77,6 +77,7 @@ powershell -ExecutionPolicy Bypass -File scripts\qq_send_file_paste.ps1 -file 'C
 8. **看 QQ 里的图/长消息**：消息列表只暴露视口内消息；读历史用「消息区中心上滚 → 重读 → 循环」（光标放 `chat-msg-area`，滚轮值 120/-120 无符号 4294967176）；图片走本地缓存 `Documents\Tencent Files\<QQ号>\nt_qq\nt_data\Pic\`。
 9. **长中文消息**：命令行传参有编码风险，把内容写入 UTF-8 的 `msg.txt`，脚本内 `ReadAllText` 读取（或直接写成带 BOM 的包装脚本）。
 10. **窗口重叠误触**：点聊天区前确认头部仍为目标联系人；被主面板盖住时会误切会话。
+11. **QQ 只对【前台】窗口构建完整 UIA 树**（Electron/Chromium 行为，实测非前台时树约 9 节点、找不到搜索框）：`Get-SelfContact` / `qq_check.ps1` / `Open-Chat` 均已内置 `Revive-QQPanel`（ShowWindow(9) + SetForegroundWindow + 800ms 树重建等待 + 重试一次），后台/最小化首次运行也能通过；自研脚本若绕过它，请先置前再读树。
 
 ## 五、换机器 / QQ 升级后的校准（固定流程）
 

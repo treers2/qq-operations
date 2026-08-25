@@ -131,6 +131,7 @@ qq-operations/
 
 - 实测环境：Windows 11 中文版 · 2560×1600 @ 125% DPI · QQ NT 桌面版（2026-08）· PowerShell 5.1
 - 消息列表仅暴露**视口内**内容：读取历史需滚轮上滚 + 重读循环（见 manual.md §6）
+- QQ NT 仅对**前台**窗口构建完整 UIA 无障碍树（后台时树约 9 节点，找不到搜索框）：脚本在只读探测/识别账号前会自动唤起面板（`Revive-QQPanel`：恢复+置前+800ms 树重建等待+重试），属设计行为而非失败
 - 效率模式下读回消息可能出现重复条目（UIA 虚拟化渲染），按内容去重即可
 - 仅支持 Windows（依赖 user32.dll / UI Automation / PowerShell）
 
