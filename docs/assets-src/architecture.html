@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; background: #ffffff; padding: 24px; }
+  .title { font-size: 16px; font-weight: 600; color: #333; margin-bottom: 18px; }
+  .row { display: flex; align-items: stretch; gap: 0; }
+  .box { border: 2px solid #4f8cff; border-radius: 8px; padding: 10px 14px; background: #f5f9ff; text-align: center; }
+  .box.b { border-color: #2fb380; background: #f2fbf7; }
+  .box.c { border-color: #f5a623; background: #fffaf0; }
+  .box p { font-size: 13px; color: #222; font-weight: 600; }
+  .box span { font-size: 11px; color: #666; display: block; margin-top: 2px; }
+  .arrow { display: flex; align-items: center; padding: 0 10px; font-size: 20px; color: #888; }
+  .label { font-size: 11px; color: #999; text-align: center; margin-top: 12px; }
+  .layers { display: flex; flex-direction: column; }
+  .note { margin-top: 14px; font-size: 12px; color: #555; background: #fafafa; border-left: 3px solid #4f8cff; padding: 8px 12px; }
+</style>
+</head>
+<body>
+  <div class="title">架构：Agent → Skill → 脚本 → UI Automation → QQ NT</div>
+  <div class="row">
+    <div class="box"><p>DSH Agent</p><span>发起 QQ 任务（读/发/文件…）</span></div>
+    <div class="arrow">➜</div>
+    <div class="box"><p>qq-operations skill</p><span>SKILL.md 权威流程 &amp; 防坑规则</span></div>
+    <div class="arrow">➜</div>
+    <div class="box b"><p>scripts/qq_lib.ps1</p><span>动态定位：EnumWindows + UIA</span><span>Find-QQPanel / Find-Chat / Open-Chat / Read-Chat</span></div>
+    <div class="arrow">➜</div>
+    <div class="box c"><p>UI Automation</p><span>类名：qq-msg-editor / chat-header__contact-name</span><span>message-container / send-msg</span></div>
+    <div class="arrow">➜</div>
+    <div class="box"><p>QQ NT 桌面版</p><span>经典模式 / 效率模式（自动识别）</span></div>
+  </div>
+  <div class="label">每次操作现取句柄与坐标，不缓存 → 抗窗口移动、DPI 缩放、QQ 升级</div>
+  <div class="note">全程零第三方依赖：Windows 自带 PowerShell 5.1 + UI Automation 程序集。中文走剪贴板（无乱码），发送前有头部收件人校验（防发错人）。</div>
+</body>
+</html>

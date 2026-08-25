@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; background: #ffffff; padding: 24px; }
+  .title { font-size: 16px; font-weight: 600; color: #333; margin-bottom: 18px; }
+  .cols { display: flex; gap: 18px; }
+  .col { flex: 1; border: 2px solid #dbe6f8; border-radius: 10px; overflow: hidden; }
+  .col h3 { background: #4f8cff; color: #fff; font-size: 14px; padding: 8px 12px; }
+  .col.c2 h3 { background: #2fb380; }
+  .win { background: #f8fbfe; padding: 0; }
+  .header { display: flex; gap: 8px; padding: 10px 12px 6px; }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; background: #ccc; }
+  .header .txt { font-size: 12px; color: #333; font-weight: 600; } .header .sub { font-size: 10.5px; color: #999; }
+  .hdrbar { background: #eef4fd; margin: 6px 10px; border-radius: 6px; padding: 8px 12px; font-size: 12px; color: #333; }
+  .search { border: 1px solid #cfddf2; border-radius: 6px; margin: 6px 10px; padding: 6px 12px; font-size: 11.5px; color: #999; }
+  .list { padding: 0 10px 10px; }
+  .item { display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px dashed #e3ecf7; font-size: 12px; color: #333; }
+  .item .av { width: 20px; height: 20px; border-radius: 50%; background: #d8e3f3; }
+  .item .meta { margin-left: auto; color: #aaa; font-size: 10.5px; }
+  .item.dim .av { background: #eee; } .item.dim { color: #888; }
+  .chat { padding: 0 10px 10px; }
+  .bubble { background: #fff; border: 1px solid #e0e8f4; border-radius: 6px; padding: 6px 10px; font-size: 11.5px; color: #333; margin-bottom: 6px; max-width: 85%; }
+  .bubble.self { background: #d9ecff; border-color: #bcd8f7; margin-left: auto; }
+  .input { border: 1px solid #cfddf2; border-radius: 6px; margin: 6px 10px 10px; padding: 7px 12px; font-size: 11.5px; color: #333; }
+  .tag { font-size: 11px; color: #777; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <div class="title">两种 QQ 界面模式，脚本自动识别、无需配置</div>
+  <div class="cols">
+    <div class="col">
+      <h3>经典模式 · 独立聊天窗口</h3>
+      <div class="win">
+        <div class="header"><div class="avatar"></div><div><div class="txt">主面板「QQ」</div><div class="sub">会话列表</div></div></div>
+        <div class="search">⌕ 搜索</div>
+        <div class="list">
+          <div class="item"><div class="av"></div>张三<div class="meta">星期日</div></div>
+          <div class="item"><div class="av"></div>李四<div class="meta">星期日</div></div>
+          <div class="item dim"><div class="av"></div>王五<div class="meta">08/19</div></div>
+        </div>
+      </div>
+      <div class="win" style="margin-top:10px;">
+        <div class="header"><div class="avatar"></div><div><div class="txt">聊天窗口「张三」</div><div class="sub">独立顶层窗口，标题 = 会话名</div></div></div>
+        <div class="hdrbar">👤 张三</div>
+        <div class="chat">
+          <div class="bubble">你好！</div>
+          <div class="bubble self">你好呀，有什么可以帮你？</div>
+        </div>
+        <div class="input">输入消息…〔qq-msg-editor〕</div>
+      </div>
+    </div>
+    <div class="col c2">
+      <h3>效率模式 · 聊天内嵌面板</h3>
+      <div class="win">
+        <div class="header"><div class="avatar"></div><div><div class="txt">面板「QQ」</div><div class="sub">聊天内嵌，无独立窗口</div></div></div>
+        <div class="hdrbar">👤 张三（chat-header__contact-name）</div>
+        <div class="chat">
+          <div class="bubble">在吗？</div>
+          <div class="bubble self">在的，说吧～</div>
+        </div>
+        <div class="search">⌕ 搜索会话</div>
+        <div class="list">
+          <div class="item"><div class="av"></div>张三<div class="meta">星期日</div></div>
+          <div class="item dim"><div class="av"></div>李四<div class="meta">08/19</div></div>
+        </div>
+        <div class="input">输入消息…〔ProseMirror + qq-msg-editor〕</div>
+      </div>
+      <div class="tag">Get-QQMode 读 narrow-toggler 按钮自动判定；Find-Chat 在效率模式返回「虚拟会话对象」（hwnd = 面板句柄），所有调用方无感。</div>
+    </div>
+  </div>
+</body>
+</html>
